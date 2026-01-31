@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <h1>Loan Prediction System</h1>
+        <p>AI-based loan approval prediction</p>
+    </div>
+
+    <form method="POST" action="/predict" class="card">
+
+        <h2>Personal Details</h2>
+        <div class="row">
+            <select name="Gender" required>
+                <option value="">Gender</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+
+            <select name="Married" required>
+                <option value="">Married</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <input type="number" name="Dependents" placeholder="Dependents" required>
+
+            <select name="Education" required>
+                <option value="">Education</option>
+                <option value="1">Graduate</option>
+                <option value="0">Not Graduate</option>
+            </select>
+
+            <select name="Self_Employed" required>
+                <option value="">Self Employed</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <h2>Financial Details</h2>
+        <div class="row">
+            <input type="number" name="ApplicantIncome" placeholder="Applicant Income" required>
+            <input type="number" name="CoapplicantIncome" placeholder="Co-Applicant Income" required>
+            <input type="number" name="LoanAmount" placeholder="Loan Amount" required>
+            <input type="number" name="Loan_Amount_Term" placeholder="Loan Term" required>
+
+            <select name="Credit_History" required>
+                <option value="">Credit History</option>
+                <option value="1">Good (1)</option>
+                <option value="0">Bad (0)</option>
+            </select>
+
+            <select name="Property_Area" required>
+                <option value="">Property Area</option>
+                <option value="0">Rural</option>
+                <option value="1">Semi-Urban</option>
+                <option value="2">Urban</option>
+            </select>
+        </div>
+
+        <button type="submit">Predict Loan Status</button>
+
+        {% if prediction_text %}
+            <div class="result {{ 'approved' if prediction_text=='Loan Approved' else 'rejected' }}">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+
+    </form>
+</div>
+
+</body>
+</html>
